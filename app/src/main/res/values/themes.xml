@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.NutriVision" parent="Theme.MaterialComponents.Light" />
+</resources>

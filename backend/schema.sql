@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS nutrivision_db;
+USE nutrivision_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(80) NOT NULL UNIQUE,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS user_profiles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    name VARCHAR(100),
+    age INT DEFAULT 0,
+    weight FLOAT DEFAULT 0.0,
+    height FLOAT DEFAULT 0.0,
+    activity_level VARCHAR(50) DEFAULT 'Sedentary',
+    goal VARCHAR(50) DEFAULT 'Maintain Weight',
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS meal_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    food_name VARCHAR(200) NOT NULL,
+    calories FLOAT NOT NULL,
+    protein FLOAT DEFAULT 0.0,
+    carbs FLOAT DEFAULT 0.0,
+    fat FLOAT DEFAULT 0.0,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    image_url VARCHAR(500),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
